@@ -13,7 +13,7 @@ Heute habe ich Programmiert das es Spieler und Challenges in einer .txt abspeich
 ## Hausaufgaben
 
 - [x] Das es mit spieler hinzufügen wieder funktioniert
-- [ ] Spiele in .txt abspeichern
+- [x] Spiele in .txt abspeichern
 ## 20.11.2026
 
 
