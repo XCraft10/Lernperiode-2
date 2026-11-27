@@ -14,17 +14,24 @@ Heute habe ich Programmiert das es Spieler und Challenges in einer .txt abspeich
 
 - [x] Das es mit spieler hinzufügen wieder funktioniert
 - [x] Spiele in .txt abspeichern
+- [ ] Musik Hiznzufügen Können
+- [ ] Musik Entfernen Können
 ## 20.11.2026
 
 
 - [X] Spiel Erstelen können
 - [X] Spiele hinzufügen
-- [ ] Spiele in .txt abspeichern
+- [x] Spiele in .txt abspeichern
 
-## 20.11.2026
+## 27.11.2026
 
-- [ ] Spiele aufrufen
+- [x] Spiele aufrufen
 - [ ] Musik Hiznzufügen Können
 - [ ] Musik Entfernen Können
 
+## 4.12.2026
+
+- [ ] Musik Random auswälen
+- [ ] Musik in .txt abspeichern
+- [ ] Programm Crash Testen
 ☝️ Vergessen Sie nicht, bis einen ersten Code auf github hochzuladen
