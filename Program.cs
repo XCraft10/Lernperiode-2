@@ -395,20 +395,33 @@ List<string> AllGames()
                 break;
 
             case ConsoleKey.D2:
+                Console.WriteLine("Welches Spiel wollen sie entfernen ?        (Nummer eingeben)");
+                int games = Convert.ToInt32(Console.ReadLine());
+                Spiele.RemoveAt(games - 1);
+
+                break;
+
+            case ConsoleKey.D3:
+
+                File.WriteAllLines("Spiele.txt", Spiele);
+                Bearbeitung = false;
+
+                break;
 
 
+            default:
+                Console.WriteLine("Ungültige Eingabe !");
 
-        }       //Weiterarbeiten
-                //    h
-                //    h
-                //    h
-                //    h
+                break;
+
+        }       
 
 
 
 
     } while (Bearbeitung) ;
 
+    return Spiele;
 
 };
 
