@@ -31,20 +31,24 @@ if (File.Exists("Spieler.txt"))
 List<string> Musik = new();
 //Musik.Add("");
 
+
 List<string> Spiele = new();
 //Musik.Add("");
+
 if (File.Exists("Spiele.txt"))
 {
     Spiele = new List<string>(File.ReadAllLines("Spiele.txt"));
 }
 
-List<string> Challenges = new();
 
-if(File.Exists("Challenges.txt"))
+List<string> Challenges = new();
+//Musik.Add("");
+
+if (File.Exists("Challenges.txt"))
 {
     Challenges = new List<string>(File.ReadAllLines("Challenges.txt"));
 }
-//Musik.Add("");
+
 
 
 
@@ -87,8 +91,15 @@ List<string> AllSpieler()
                 case ConsoleKey.D2:
                     Console.WriteLine("Welcher Spieler möchten Sie entfernen?  (Nummer eingeben !)");
                     int Player = Convert.ToInt32(Console.ReadLine());
-                    Spieler.RemoveAt(Player - 1);
-                    break;
+                    if (Spieler.Count > 0 && Player <= Spieler.Count)
+                    {
+                        Spieler.RemoveAt(Player - 1);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Geben sie die Nummer eines Existierenden Spielers ein!");
+                    }
+                        break;
 
                 case ConsoleKey.D3:
                     File.WriteAllLines("Spieler.txt", Spieler);
@@ -138,8 +149,16 @@ List<string> AllChallenge()
                 case (ConsoleKey.D2):
                     Console.WriteLine("Welche Challenge möchten Sie entfernen ?");
                     int Challenge = Convert.ToInt32(Console.ReadLine());
-                    Challenges.RemoveAt(Challenge - 1);
+                    if (Challenges.Count > 0 && Challenge <= Challenges.Count)
+                    {
+                        Challenges.RemoveAt(Challenge - 1);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Geben sie die Nummer einer Existierenden Challenge ein!");
+                    }
                     break;
+                    
 
                 case (ConsoleKey.D3):
                     File.WriteAllLines("Challenges.txt", Challenges);
@@ -197,7 +216,14 @@ List<string> AllChallenge2()
                 case (ConsoleKey.D2):
                     Console.WriteLine("Welche Challenge möchten Sie entfernen ?");
                     int Challenge = Convert.ToInt32(Console.ReadLine());
-                    Challenges.RemoveAt(Challenge - 1);
+                    if(Challenges.Count > 0 && Challenge <= Challenges.Count)
+                    {
+                        Challenges.RemoveAt(Challenge - 1);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Geben sie die Nummer einer Existierenden Challenge ein!");
+                    }
                     break;
 
                 case (ConsoleKey.D3):
@@ -358,7 +384,7 @@ List<string> AllChallenge2()
     }
 
 
-
+    // Spiele Hinzufügen
 List<string> AllGames()
 {
 
@@ -397,9 +423,17 @@ List<string> AllGames()
             case ConsoleKey.D2:
                 Console.WriteLine("Welches Spiel wollen sie entfernen ?        (Nummer eingeben)");
                 int games = Convert.ToInt32(Console.ReadLine());
-                Spiele.RemoveAt(games - 1);
+                if (Spiele.Count > 0 && games <= Spiele.Count)
+                {
+                    Spiele.RemoveAt(games - 1);
+                }
+                else
+                {
+                    Console.WriteLine("Geben sie die Nummer eines Existierendes Spieles ein!");
+                }
 
-                break;
+
+                    break;
 
             case ConsoleKey.D3:
 
@@ -425,7 +459,7 @@ List<string> AllGames()
 
 };
 
-
+//Spiele Hauptmenu
 void SpielRun()
 {
     bool Spiel = true;
@@ -433,7 +467,7 @@ void SpielRun()
     {
         Clear();
 
-        Console.WriteLine("1 = Spiele verändern\n\n2 = Random Spiel auswälen\n\n3 = Zurück zur Auswahl");
+        Console.WriteLine("1 = Spiele verändern\n\n2 = Random Spiel \n\n3 = Zurück zur Auswahl");
         ConsoleKeyInfo taste = Console.ReadKey(true);
 
         switch (taste.Key)
@@ -458,11 +492,70 @@ void SpielRun()
     } while (Spiel);
 }
 
+//Spiele Zufall
 void GamePlay()
 {
+    bool Play = true;
+
+   
+
+    do
+    {
+        Clear();
+
+        if (Spiele.Count <= 0)
+        {
+            Console.WriteLine("Sie müssen zuerst noch ein Spiel Hinzufügen.\n\n1 = Spiel Hinzufügen\n\n2 = Anderer modus verwenden");
+            ConsoleKeyInfo taste = Console.ReadKey(true);
+            switch (taste.Key)
+            {
+                case ConsoleKey.D1:
+
+                    AllGames();
+                    break;
+
+                case ConsoleKey.D2:
+
+                    Play = false;
+                    break;
+
+            }
+
+        }
+        else
+        {
 
 
 
+            Random Game = new Random();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Ihr zufäliges ausgeloste spiel ist " + Spiele[Game.Next(Spiele.Count)]);
+            Console.ResetColor();
+
+            Console.WriteLine("\n1 = Neues Spiel auslosen\n\n2 = Zurück zur Spiel Auswahl");
+            ConsoleKeyInfo taste = Console.ReadKey(true);
+
+            switch (taste.Key)
+            {
+
+                case ConsoleKey.D1:
+
+                    Clear();
+                    break;
+
+                case ConsoleKey.D2:
+
+                    Play = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Ungültige eingabe");
+                    break;
+
+            }
+        }
+
+    }while (Play);
 
 
 }
@@ -505,7 +598,7 @@ void GamePlay()
 
 
 
-
+Console.ResetColor();
 Console.WriteLine("Herzlich Willkommen zu meiner Party App\n");
 
 do
