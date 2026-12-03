@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using System.ComponentModel;
+using System.Data;
 using System.Diagnostics;
 
 using System.IO;
@@ -30,6 +31,11 @@ if (File.Exists("Spieler.txt"))
 
 List<string> Musik = new();
 //Musik.Add("");
+
+if (File.Exists("Musik.txt"))
+{
+    Musik = new List<string>(File.ReadAllLines("Musik.txt"));
+}
 
 
 List<string> Spiele = new();
@@ -421,7 +427,7 @@ List<string> AllGames()
                 break;
 
             case ConsoleKey.D2:
-                Console.WriteLine("Welches Spiel wollen sie entfernen ?        (Nummer eingeben)");
+                Console.WriteLine("Welches Spiel wollen sie entfernen ?        \n(Nummer eingeben !)");
                 int games = Convert.ToInt32(Console.ReadLine());
                 if (Spiele.Count > 0 && games <= Spiele.Count)
                 {
@@ -559,8 +565,141 @@ void GamePlay()
 
 
 }
+
+//Musik Hauptmenu
+void MusicRun()
+{
+    bool RunM = true;
+    
+    do
+    {
+        Clear();
+
+        for (int i = 0; i < Musik.Count; i++)
+        {
+            Console.WriteLine("\n" + i + " " + Musik[i]);
+
+        }
+        Console.WriteLine("\n1 = Musik Hinzufügen\n\n2 = Random Musik\n\n3 = Zurück zur Auswahl");
+        ConsoleKeyInfo Taste = Console.ReadKey(true);
+
+        switch (Taste.Key)
+        {
+            case ConsoleKey.D1:
+                AllMusic();
+                break;
+
+            case ConsoleKey.D2:
+                PlayMusik();
+                break;
+
+            case ConsoleKey.D3:
+                RunM = false;
+                break;
+
+            default:
+                Console.WriteLine("Ungültige Eingabe !");
+                break;
+
+
+
+        }
+
+
+
+
+
+    } while (RunM);
+
+    
+
+
+}
+
+//Musik hinzufügen
+
+List<string> AllMusic()
+{
+    bool Bearbeitung = true;
+    do
+    {
+        Clear();
+        for (int i = 0; i < Musik.Count; i++) 
+        {
+            Console.WriteLine("\n" + i + " " + Musik[i]);
+
+        }
+        Console.WriteLine("\n1 = Musik Hinzufügen\n\n2 = Musik Entfernen\n\n3 = Musik Speichern");
+        ConsoleKeyInfo Taste = Console.ReadKey(true);
+
+        switch (Taste.Key)
+        {
+            case ConsoleKey.D1:
+                Console.WriteLine("Welches Lied wollen sie Hinzufügen ?");
+                string Musik1 = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(Musik1))
+                {
+                    Console.WriteLine("Ungültige Eingabe !");
+
+                }
+                else
+                {
+                    Musik.Add(Musik1);
+       
+                }
+                break;
+
+            case ConsoleKey.D2:
+                Console.WriteLine("Welche Musik möchten sie Entfernen?\nZahl eingeben!");
+
+                int Musik2 = Convert.ToInt32(Console.ReadLine());
+
+                if (Musik.Count > 0 && Musik2 <= Musik.Count)
+                {
+                    Musik.RemoveAt(Musik2 - 1);
+                
+                }
+                else
+                {
+                    Console.WriteLine("Ungültige Eingabe !");
+
+                }
+                break;
+
+            case ConsoleKey.D3:
+                File.WriteAllLines("Musik.txt",Musik);
+                Bearbeitung = false;
+                break;
+
+            default:
+
+                Console.WriteLine("Ungültige Eingabe !");
+                break;
+
+
+        }
+
+
+
+
+    } while (Bearbeitung);
+
+
+
+
+    return Musik;
+}
+
+//Random Musik
+
+void PlayMusik()
+{
+
+
+
+}
 // Startseite
-    void Auswahl()
+void Auswahl()
     {
         Clear();
         Console.WriteLine(modi);
@@ -579,7 +718,7 @@ void GamePlay()
                 break;
 
             case ConsoleKey.D3:
-
+                MusicRun();
                 break;
 
             case ConsoleKey.D4:
