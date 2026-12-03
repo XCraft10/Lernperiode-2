@@ -14,8 +14,8 @@ Heute habe ich Programmiert das es Spieler und Challenges in einer .txt abspeich
 
 - [x] Das es mit spieler hinzufügen wieder funktioniert
 - [x] Spiele in .txt abspeichern
-- [ ] Musik Hiznzufügen Können
-- [ ] Musik Entfernen Können
+- [x] Musik Hiznzufügen Können
+- [x] Musik Entfernen Können
 ## 20.11.2026
 
 
@@ -26,8 +26,8 @@ Heute habe ich Programmiert das es Spieler und Challenges in einer .txt abspeich
 ## 27.11.2026
 
 - [x] Spiele aufrufen
-- [ ] Musik Hiznzufügen Können
-- [ ] Musik Entfernen Können
+- [x] Musik Hiznzufügen Können
+- [x] Musik Entfernen Können
 
 ## 4.12.2026
 
