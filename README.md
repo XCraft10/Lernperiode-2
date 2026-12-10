@@ -16,7 +16,7 @@ Heute habe ich Programmiert das es Spieler und Challenges in einer .txt abspeich
 - [x] Spiele in .txt abspeichern
 - [x] Musik Hiznzufügen Können
 - [x] Musik Entfernen Können
-- [ ] Musik Random auswählen Können
+- [x] Musik Random auswählen Können
 ## 20.11.2026
 
 
